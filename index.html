@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142334">
+<title>微處理機第8章｜漫劇任務三部曲</title><meta name="description" content="微處理機第8章互動漫劇教學網站，共三集。">
+<style>
+:root{--ink:#142334;--paper:#eef2f4;--orange:#e97532;--od:#b94a13;--line:#bbc9d3;--muted:#506375;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}
+header{background:var(--ink);color:#fff;border-bottom:5px solid var(--orange);padding:16px max(20px,calc((100vw - 1200px)/2));font:900 26px Consolas,monospace}header span{font:14px "Microsoft JhengHei",sans-serif;color:#d0dce7;padding-left:8px}
+main{max-width:1200px;margin:auto;padding:34px 20px 50px}h1{font-size:clamp(32px,5vw,54px);line-height:1.2}h1 b{color:var(--od)}.lead{font-size:18px;color:var(--muted);line-height:1.7;margin:12px 0 30px}
+.eps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}.ep{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}.ep:hover{border-color:var(--od)}.ep:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.ep img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.ep div{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.ep small{font-size:14px;color:var(--muted);font-weight:700}.ep h2{font-size:25px}.ep p{line-height:1.6;color:var(--muted);flex:1}.go{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:800;color:var(--od);font-size:17px}.go i{font:700 15px Consolas,monospace;color:var(--ink)}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;line-height:1.8;color:var(--muted)}
+</style></head><body><header>µLAB<span>課程任務室</span></header><main>
+<h1>微處理機第8章 <b>漫劇任務三部曲</b></h1><p class="lead">一塊電路板失蹤，線索通往 2050 年和 1971 年。每集約 1 分鐘漫劇，看完接著做三層練習。</p>
+<div class="eps">
+<a class="ep" href="ep1/index.html"><img src="ep1/assets/video/01.jpg" alt="深夜的校園溫室"><div><small>第一集・8-1 微電腦系統架構</small><h2>消失的大腦</h2><p>溫室停擺，分清微處理器、微控制器、微電腦和嵌入式系統。</p><span class="go">開始第一集 →<i data-k="microprocessor-ch8-ep1-v1"></i></span></div></a>
+<a class="ep" href="ep2/index.html"><img src="ep2/assets/video/02.jpg" alt="2050 年斷線的農場"><div><small>第二集・8-2 智慧農業物聯網</small><h2>2050 的求救訊號</h2><p>未來農場斷線，從實體、感知、網路、應用四層找出故障。</p><span class="go">開始第二集 →<i data-k="microprocessor-ch8-ep2-v1"></i></span></div></a>
+<a class="ep" href="ep3/index.html"><img src="ep3/assets/video/01.jpg" alt="1971 年的小鎮街頭"><div><small>第三集・8-1 單晶片微電腦發展</small><h2>1971 的第一顆晶片</h2><p>走進 1971 年的實驗室，看 4004 怎麼用程式改變世界。</p><span class="go">開始第三集 →<i data-k="microprocessor-ch8-ep3-v1"></i></span></div></a>
+</div>
+<footer>學習紀錄只存在這台裝置的瀏覽器，完成後請在各集下載或複製，交給老師。<br>人物與畫面由 AI 生成：老師角色依本人照片製作，旁白為老師本人聲音的 AI 合成版本，其他角色均為虛構。</footer>
+</main><script>
+document.querySelectorAll('[data-k]').forEach(e=>{let n=0;try{const r=JSON.parse(localStorage.getItem(e.dataset.k)||'{}')||{};n=['quiz','match','build','transfer'].filter(k=>r[k]&&r[k].done).length}catch{}e.textContent='完成 '+n+' / 4'});
+</script></body></html>

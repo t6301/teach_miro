@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142334">
+<title>2050 的求救訊號｜第8章漫劇任務</title>
+<meta name="claude:search" content="微處理機第8章互動漫劇教學網頁。第二集：穿越到 2050 年的未來農場，認識智慧農業物聯網的實體層、感知層、網路層與應用層，中途找出故障層，再完成名稱配對、四層分類、校園智慧農場設計三層練習。深藍與橘色介面，適合觸控螢幕。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead"><span class="wordmark">µLAB <span>課程任務室</span></span><span class="chapter-tag">第8章 <b>智慧農業物聯網</b></span><a class="home" href="../index.html">← 課程首頁</a></header>
+<main>
+<section class="course-head"><div><p class="overline">漫劇任務 / 第二集</p><h1>2050 的<span>求救訊號</span></h1><p>腳印通往 2050 年，未來農場斷線了。看完漫劇，找出故障的那一層，救回農場。</p></div>
+<div class="progress-card"><span>本機任務進度</span><strong id="progressText">0 / 4</strong><div class="progress-track"><i id="progressBar"></i></div></div></section>
+
+<section class="theater" aria-label="漫劇播放">
+<div class="stage" id="stage">
+<video id="video" playsinline preload="metadata"></video>
+<div id="comic" class="comic" hidden><img id="comicImg" alt=""><div id="labels"></div></div>
+<button id="bigPlay" class="big-play"><b>▶</b><span>開始看漫劇</span><small>約 1 分鐘，有聲音</small></button>
+<div id="quiz" class="quiz" hidden></div>
+<div id="ending" class="quiz" hidden><h2>農場恢復連線！</h2><p>光門怎麼通到 1971 年？先完成下面三層練習，再看第三集。</p><div class="row"><button class="primary" id="toPractice">開始練習 ↓</button><button id="again">從頭再看</button><a class="btn" href="../ep3/index.html">看第三集 →</a></div></div>
+</div>
+<div class="dialogue"><b id="speaker">旁白</b><p id="line">按下播放，開始第二集。</p></div>
+<div class="line-track"><i id="shotBar"></i></div>
+<div class="controls"><button id="prev">← 上一幕</button><button id="play" class="primary">播放</button><button id="next">下一幕 →</button><label class="vol">音量 <input id="vol" type="range" min="0" max="100" value="80"></label><label><input id="motion" type="checkbox" checked> 動態</label></div>
+<nav id="dots" class="dots" aria-label="選擇分鏡"></nav>
+</section>
+
+<section class="practice" id="practice" aria-label="三層練習">
+<div class="practice-head"><p class="overline">輪到你接手</p><h2>三層練習</h2></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="0" aria-selected="true">① 基礎<small>名稱配對</small></button><button role="tab" data-tab="1" aria-selected="false">② 進階<small>四層分類</small></button><button role="tab" data-tab="2" aria-selected="false">③ 挑戰<small>校園設計</small></button></div>
+<div id="panel"></div>
+<div id="status" class="status" role="status"></div>
+</section>
+
+<section class="record"><div><h2>交出學習紀錄</h2><p>紀錄只存在這台裝置的瀏覽器。完成後請下載或複製，再依老師指定的方式繳交。</p></div><div class="row"><button id="download" class="primary">下載紀錄</button><button id="copy">複製紀錄</button><button id="reset">清除重來</button></div></section>
+<details class="note"><summary>教材與素材說明</summary><p>概念依《微處理機》第8章 8-2 智慧農業物聯網架構，圖片與題目皆重新設計。人物與畫面由 AI 生成：老師角色依本人照片製作，學生與農場管理員為虛構人物；漫畫旁白為老師本人聲音的 AI 合成版本。物聯網分層方式不只一種，有些資料只分三層，本集依課本採四層。2050 年的情節為虛構。</p></details>
+</main>
+<textarea id="copyBox" hidden readonly rows="6" style="width:100%;margin-top:14px;font-size:16px" aria-label="學習紀錄文字"></textarea>
+<audio id="audio" preload="auto"></audio>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>

@@ -9,6 +9,8 @@ window.CH7Motion=(function(){
     node[w].addEventListener('loadeddata',()=>node[w].classList.add('live'));});
   function put(w,state,file){
     if(!enabled||dead[w+'-'+state]){node[w].classList.remove('live');node[w].pause();shown[w]=null;return;}
+    // 第6、7關老師用同一場景的動畫；思考與聆聽共用
+    if(room&&w==='teacher'&&!file){file='teacher-'+(state==='talk'?'talk':'listen')+'-b';state+='-b';}
     if(shown[w]===state){if(!held&&node[w].paused)node[w].play().catch(()=>{});return;}
     shown[w]=state;node[w].src=path(file||w+'-'+state);if(!held)node[w].play().catch(()=>{});
   }
@@ -19,6 +21,8 @@ window.CH7Motion=(function(){
     if(shown[line.w]!==line.key||v.readyState<2||v.seeking||t>=v.duration-.05)return;
     const gap=t-v.currentTime;if(Math.abs(gap)>.15){v.currentTime=t+.03;v.playbackRate=1;}else v.playbackRate=Math.abs(gap)>.03?1+gap:1;
     if(v.paused)v.play().catch(()=>{});}
+  let room=false;
+  function scene(index){room=index>=5;$('#teacherImage').src=room?'assets/mentor-b.png':'assets/mentor.png';}
   function set(mode,speaker){line=null;who.forEach(w=>{node[w].loop=true;node[w].playbackRate=1;});who.forEach(w=>put(w,mode==='talk'?(w===speaker?'talk':'listen'):mode));}
   function hold(v){held=v;who.forEach(w=>{if(!shown[w])return;v?node[w].pause():node[w].play().catch(()=>{});});if(stage){const f=stage.querySelector('video');v?f.pause():f.play().catch(()=>{});}}
   function enable(v){enabled=v;if(!v)who.forEach(w=>{node[w].pause();node[w].classList.remove('live');shown[w]=null;});}
@@ -31,5 +35,5 @@ window.CH7Motion=(function(){
     $('.comic-grid').append(stage);f.play().catch(()=>{f.muted=true;f.play().catch(done);});return true;
   }
   function close(){if(stage){stage.querySelector('video').pause();stage.remove();stage=null;}}
-  return {set,say,sync,hold,enable,open,close,state:()=>({...shown,opening:!!stage,held,lag:line?node[line.w].currentTime:null})};
+  return {scene,set,say,sync,hold,enable,open,close,state:()=>({...shown,opening:!!stage,held,lag:line?node[line.w].currentTime:null})};
 })();

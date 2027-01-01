@@ -74,7 +74,7 @@ function incidentVisual(id){
   return '<div class="board-flow"><div class="board-chips"><i>65</i><i>65</i><i>65</i><i>65</i></div><span>4 × (1 MPE + 64 CPE)</span><b>260 核心 / 處理器</b></div>';
 }
 async function runMission(index,withIntro=false){
-  epoch++;const token=epoch;stopSegment();missionIndex=index;selectedPrediction=null;workingCompleted=false;conceal();renderProgress();
+  epoch++;const token=epoch;stopSegment();missionIndex=index;motion.scene(index);selectedPrediction=null;workingCompleted=false;conceal();renderProgress();
   const m=lesson.missions[index];$('#sceneCode').textContent='事件 '+String(index+1).padStart(2,'0')+' / '+m.section;$('#sourceBadge').textContent=m.pages;$('#missionTitle').textContent=m.title;$('#sceneDescription').textContent=m.scene;$('#scene').classList.toggle('server',m.image==='server');$('#stepLabel').textContent='情境對談 → 思考預判 → 動手處理';$('#workTitle').textContent=m.title;$('#workGoal').textContent=m.goal;$('#sceneVisual').innerHTML=incidentVisual(m.id);status('觀察目前配置，試著動手調整。');
   $('#scene').scrollIntoView({behavior:'auto',block:'start'});
   if(withIntro){if(!await speak('intro',lesson.intro,'teacher')||token!==epoch)return;}
